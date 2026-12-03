@@ -46,7 +46,7 @@ Ansible, calendar views) from `../event_planning`, the newest sibling.
 - Secrets never go in files or `export` lines in docs; the user keeps them
   in the macOS Keychain and runs make through `~/.zshrc` helpers.
 - CSP is `style-src 'self'`: no inline `style=` attributes in templates.
-- The user runs all `git commit`s themselves (YubiKey signing). Don't commit.
+- Claude may run `git commit` after showing Tyler the changed files and the message; the YubiKey signature pops a PIN dialog he approves. If no dialog appears, stop and let him commit.
 - Connections (design in `../event_planning/CONNECTIONS_PLAN.md`): links to
   other apps are admin settings on `/admin/connections`; env vars override
   them per whole connection. Secrets encrypted with `secrets.key`.
