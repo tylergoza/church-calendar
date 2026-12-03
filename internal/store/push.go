@@ -8,7 +8,7 @@ import (
 // AppSources are the apps that may push their bookings here, each with
 // its own source tokens. A source token only touches its own source's
 // bookings.
-var AppSources = []string{"events", "productions"}
+var AppSources = []string{"events", "productions", "churchyear"}
 
 // IsAppSource reports whether source is an app that pushes.
 func IsAppSource(source string) bool {

@@ -152,7 +152,9 @@ People can ask for equipment (tables, chairs, the inflatables) and help
 ## Apps sending their events
 
 The event planner and the production planner send their dates here (the
-calendar never fetches them). An admin makes an **app token** for each on
+calendar never fetches them), and so does the church-year list in the meta
+repo (source `churchyear`: Easter, Mother's Day, VBS week and so on; changed
+there, never here). An admin makes an **app token** for each on
 **API tokens** and pastes it, with this calendar's address, into the
 calendar section of that app's own **Connections** page; that page's
 send-everything button brings over what the app already has. **Connected

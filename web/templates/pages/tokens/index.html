@@ -29,7 +29,7 @@
 
 {{define "content"}}
 <div class="page-head">
-  <div><h1>API tokens</h1><p class="muted">Read tokens let another site or app read events. Apps that send their events here (the event planner, the production planner) each get an app token.</p></div>
+  <div><h1>API tokens</h1><p class="muted">Read tokens let another site or app read events. Apps that send their events here (the event planner, the production planner) and the church-year list from the meta repo each get an app token.</p></div>
 </div>
 
 {{if .NewToken}}
@@ -95,7 +95,7 @@
   <h2 class="section__title">What a read token can read</h2>
   <p class="muted small">JSON from <code>{{.APIBase}}</code>, with <code>from</code> and <code>to</code> dates (YYYY-MM-DD, at most 400 days apart) and an optional <code>room</code>:</p>
   <ul class="plain-list small">
-    <li><code>GET /events</code>: events in the range, each with its <code>source</code> (<code>events</code>, <code>productions</code>, <code>calendar</code> or <code>request</code>). Ones the token can't see show as busy, with only their rooms and times.</li>
+    <li><code>GET /events</code>: events in the range, each with its <code>source</code> (<code>events</code>, <code>productions</code>, <code>churchyear</code>, <code>calendar</code> or <code>request</code>). Ones the token can't see show as busy, with only their rooms and times.</li>
     <li><code>GET /events/{id}</code>: one event the token can see.</li>
     <li><code>GET /events.ics</code>: the same as a calendar feed; it also takes <code>?token=</code>.</li>
     <li><code>GET /rooms</code> and <code>GET /availability?rooms=Lifecenter,Kitchen</code>: the rooms, and what's booked in them.</li>

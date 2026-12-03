@@ -29,7 +29,7 @@
       {{else if eq . "full"}}<span class="badge">Full</span>
       {{else}}<span class="badge">Sign-ups closed</span>{{end}}
     </p>{{end}}{{end}}
-  {{if and .User .CanSee (not $b.HandMade)}}<p class="hint">This booking comes from the {{.Source}}, so it's changed there.</p>{{end}}
+  {{if and .User .CanSee (not $b.HandMade)}}<p class="hint">{{if eq $b.Source "churchyear"}}This booking comes from the church-year list in the meta repo, so it's changed there.{{else}}This booking comes from the {{.Source}}, so it's changed there.{{end}}</p>{{end}}
 </div>
 {{template "equipment-card" (dict "V" .Equip "B" $b "CSRF" .CSRF)}}
 {{if and .User.CanSchedule $b.Cancelled}}

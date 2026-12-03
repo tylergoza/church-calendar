@@ -32,6 +32,8 @@ func sourceLabel(source string) string {
 		return "Event planner"
 	case "productions":
 		return "Production planner"
+	case "churchyear":
+		return "Church year"
 	}
 	return source
 }
@@ -97,10 +99,13 @@ func (s *Server) handMade(w http.ResponseWriter, r *http.Request) (*store.Bookin
 		return nil, false
 	}
 	if !b.HandMade() {
-		s.render(w, r, http.StatusForbidden, "error", map[string]any{
-			"Title":   "Change it in " + sourceLabel(b.Source),
-			"Message": "This booking comes from the " + sourceLabel(b.Source) + ", so it can only be changed there. The calendar shows a copy.",
-		})
+		title := "Change it in " + sourceLabel(b.Source)
+		msg := "This booking comes from the " + sourceLabel(b.Source) + ", so it can only be changed there. The calendar shows a copy."
+		if b.Source == "churchyear" {
+			title = "Change it in the church-year list"
+			msg = "This booking comes from the church-year list in the meta repo, so it's changed there. The calendar shows a copy."
+		}
+		s.render(w, r, http.StatusForbidden, "error", map[string]any{"Title": title, "Message": msg})
 		return nil, false
 	}
 	return b, true

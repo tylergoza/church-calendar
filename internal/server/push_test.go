@@ -117,6 +117,39 @@ func TestPushIdempotentAndRooms(t *testing.T) {
 	}
 }
 
+func TestPushChurchYear(t *testing.T) {
+	c, st := newTestServer(t)
+	cy := sourceToken(t, st, "churchyear", false)
+	events := sourceToken(t, st, "events", false)
+	day := soon(5)
+	body := `{"title": "Easter", "kind": "Church year", "starts_on": "` + day + `", "visibility": "public"}`
+
+	var put putAnswer
+	c.apiDo("PUT", "/api/v1/bookings/churchyear/easter-2027", cy, body, 200, &put)
+	if !put.Created || put.Booking.Title != "Easter" || put.Booking.Visibility != "public" || put.Booking.StartTime != "" {
+		t.Fatalf("put %+v", put)
+	}
+	var list struct{ Bookings []apiSourceBookingJSON }
+	c.apiDo("GET", "/api/v1/bookings/churchyear", cy, "", 200, &list)
+	if len(list.Bookings) != 1 || list.Bookings[0].SourceID != "easter-2027" {
+		t.Fatalf("list %+v", list)
+	}
+	if sourceLabel("churchyear") != "Church year" {
+		t.Fatal("label")
+	}
+
+	// Each token is refused for the other's source.
+	c.apiDo("PUT", "/api/v1/bookings/events/1", cy, body, 403, nil)
+	c.apiDo("PUT", "/api/v1/bookings/churchyear/1", events, body, 403, nil)
+	c.apiDo("DELETE", "/api/v1/bookings/churchyear/easter-2027", events, "", 403, nil)
+	c.apiDo("GET", "/api/v1/bookings/churchyear", events, "", 403, nil)
+
+	c.apiDo("DELETE", "/api/v1/bookings/churchyear/easter-2027", cy, "", 204, nil)
+	if _, err := st.GetBooking(put.ID); err != store.ErrNotFound {
+		t.Fatalf("still there: %v", err)
+	}
+}
+
 func TestPushTokens(t *testing.T) {
 	c, st := newTestServer(t)
 	events := sourceToken(t, st, "events", false)

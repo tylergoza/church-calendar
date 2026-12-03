@@ -22,5 +22,6 @@
 {{/* Shown instead of the cancel button for a booking another app owns. Pass the booking and its source label as a dict with B and Source. */}}
 {{define "cancel-elsewhere"}}
 <h2 class="section__title">Cancel this booking</h2>
-<p class="muted small">Cancel it in the {{.Source}}{{if .B.URL}}: <a href="{{.B.URL}}">open it there</a>{{end}}. The calendar never changes another app's bookings.</p>
+{{if eq .B.Source "churchyear"}}<p class="muted small">This date comes from the church-year list in the meta repo, so it's changed there. The calendar never changes another source's bookings.</p>
+{{else}}<p class="muted small">Cancel it in the {{.Source}}{{if .B.URL}}: <a href="{{.B.URL}}">open it there</a>{{end}}. The calendar never changes another app's bookings.</p>{{end}}
 {{end}}

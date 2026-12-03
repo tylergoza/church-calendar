@@ -21,12 +21,12 @@ func (s *Server) access(r *http.Request) store.Access { return store.AccessFor(c
 
 // Source filter groups: the apps that push, and everything made here.
 var sourceGroups = []struct{ Value, Label string }{
-	{"events", "Events"}, {"productions", "Productions"}, {"other", "Other"},
+	{"events", "Events"}, {"productions", "Productions"}, {"churchyear", "Church year"}, {"other", "Other"},
 }
 
 func sourceGroup(source string) string {
 	switch source {
-	case "events", "productions":
+	case "events", "productions", "churchyear":
 		return source
 	}
 	return "other"
