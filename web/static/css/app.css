@@ -111,6 +111,7 @@ main.container { flex: 1; padding-top: 20px; padding-bottom: 40px; }
   .nav-toggle { display: none; }
   .nav { display: flex; flex-direction: row; flex-basis: auto; flex: 1; flex-wrap: wrap; align-items: center; padding: 6px 0 6px 24px; gap: 4px; }
   .brand { margin-right: 0; }
+  .brand + .btn { margin-left: auto; }
   .nav__spacer { display: block; flex: 1; }
   .nav a:not(.btn) { padding: 6px 10px; white-space: nowrap; }
   .nav .btn { margin: 0 0 0 4px; align-self: center; font-size: .875rem; font-weight: 600; }
